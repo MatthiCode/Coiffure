@@ -1,0 +1,14 @@
+{
+  "name": "Coiffure Académie",
+  "short_name": "Coiffure",
+  "description": "Apprendre le métier de coiffeur : coupes, colorimétrie, types de cheveux et tenue du ciseau.",
+  "lang": "fr",
+  "start_url": "./#/",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#faf7f5",
+  "theme_color": "#b5476b",
+  "icons": [
+    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
