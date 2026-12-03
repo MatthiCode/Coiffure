@@ -1,9 +1,10 @@
 /* Service worker : met l'application en cache pour un usage hors ligne.
  * Les fichiers de l'app sont servis « réseau d'abord » (toujours à jour quand on est connecté),
  * les ressources externes (module de détection, polices) « cache d'abord ». */
-var CACHE = 'coiffure-academie-v1';
+var CACHE = 'coiffure-academie-v2';
 var SHELL = [
-  './', 'index.html', 'css/style.css', 'manifest.webmanifest', 'icons/icon.svg',
+  './', 'index.html', 'css/style.css', 'manifest.webmanifest', 'icons/icon.svg', 'icons/mark.svg',
+  'vendor/fonts/maven-pro-latin-400-normal.woff2', 'vendor/fonts/maven-pro-latin-500-normal.woff2', 'vendor/fonts/maven-pro-latin-600-normal.woff2',
   'js/store.js', 'js/ui.js', 'js/diagrams.js', 'js/grip-analysis.js', 'js/analyzer.js', 'js/app.js',
   'js/data/coupes.js', 'js/data/couleur.js', 'js/data/cheveux.js', 'js/data/ciseaux.js',
   'js/views/home.js', 'js/views/coupes.js', 'js/views/couleur.js', 'js/views/cheveux.js', 'js/views/ciseaux.js'

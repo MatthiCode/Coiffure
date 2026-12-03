@@ -4,7 +4,9 @@
   var HAIR_LIGHT = '#7a5139';
   var SKIN = '#e8c3a4';
   var SKIN_SHADE = '#d9ad8b';
-  var CLOTH = '#b5476b';
+  var CLOTH = '#fcb1ff';
+  var ACCENT = '#b13bb8';
+  var INK = '#0a0a0a';
   var uid = 0;
 
   function face(extra) {
@@ -122,7 +124,7 @@
     var arcR = 26;
     var large = deg > 180 ? 1 : 0;
     var ax = px + Math.sin(rad) * arcR, ay = py + Math.cos(rad) * arcR;
-    var arc = deg > 0 ? '<path d="M' + px + ' ' + (py + arcR) + ' A' + arcR + ' ' + arcR + ' 0 ' + large + ' 0 ' + ax.toFixed(1) + ' ' + ay.toFixed(1) + '" fill="none" stroke="' + CLOTH + '" stroke-width="2"/>' : '';
+    var arc = deg > 0 ? '<path d="M' + px + ' ' + (py + arcR) + ' A' + arcR + ' ' + arcR + ' 0 ' + large + ' 0 ' + ax.toFixed(1) + ' ' + ay.toFixed(1) + '" fill="none" stroke="' + ACCENT + '" stroke-width="2.5"/>' : '';
     // ciseaux schématiques au bout de la mèche
     var sx = px + Math.sin(rad) * (len - 14), sy = py + Math.cos(rad) * (len - 14);
     var perp = rad + Math.PI / 2;
@@ -133,10 +135,10 @@
       '<path d="M' + (cx - r) + ' ' + cy + ' A' + r + ' ' + r + ' 0 0 1 ' + (cx + r) + ' ' + cy + '" fill="none" stroke="' + HAIR + '" stroke-width="7"/>' +
       refs +
       '<line x1="' + px + '" y1="' + py + '" x2="' + ex.toFixed(1) + '" y2="' + ey.toFixed(1) + '" stroke="' + HAIR + '" stroke-width="6" stroke-linecap="round"/>' +
-      '<line x1="' + c1x.toFixed(1) + '" y1="' + c1y.toFixed(1) + '" x2="' + c2x.toFixed(1) + '" y2="' + c2y.toFixed(1) + '" stroke="' + CLOTH + '" stroke-width="3" stroke-linecap="round"/>' +
+      '<line x1="' + c1x.toFixed(1) + '" y1="' + c1y.toFixed(1) + '" x2="' + c2x.toFixed(1) + '" y2="' + c2y.toFixed(1) + '" stroke="' + ACCENT + '" stroke-width="3" stroke-linecap="round"/>' +
       arc +
-      '<circle cx="' + px + '" cy="' + py + '" r="4" fill="' + CLOTH + '"/>' +
-      (opts.noLabel ? '' : '<text x="12" y="26" font-size="18" font-weight="700" fill="' + CLOTH + '">' + deg + '°</text>') +
+      '<circle cx="' + px + '" cy="' + py + '" r="4" fill="' + ACCENT + '"/>' +
+      (opts.noLabel ? '' : '<text x="12" y="26" font-size="20" font-weight="500" fill="' + INK + '">' + deg + '°</text>') +
       '</svg>';
   }
 
@@ -219,7 +221,7 @@
       '<circle cx="120" cy="120" r="94" fill="#e7cfb2"/>' + ticks +
       '<circle cx="120" cy="120" r="80" fill="#a77a55"/>' + fibers +
       '<circle cx="120" cy="120" r="20" fill="#f2e4d0"/>' +
-      '<g font-size="13" fill="currentColor" font-weight="600">' +
+      '<g font-size="13" fill="currentColor" font-weight="500">' +
       '<line x1="205" y1="70" x2="250" y2="50" stroke="currentColor"/><text x="254" y="54">Cuticule</text>' +
       '<line x1="170" y1="130" x2="250" y2="120" stroke="currentColor"/><text x="254" y="124">Cortex</text>' +
       '<line x1="132" y1="128" x2="250" y2="190" stroke="currentColor"/><text x="254" y="194">Médulla</text>' +
@@ -243,7 +245,7 @@
       '<path d="M66 166 Q58 190 40 192" stroke="' + steelDark + '" stroke-width="7" fill="none" stroke-linecap="round"/>' +
       // vis
       '<circle cx="152" cy="106" r="7" fill="#d9c08a" stroke="#8a6f3a" stroke-width="2"/>' +
-      '<g font-size="12.5" fill="currentColor" font-weight="600">' +
+      '<g font-size="12.5" fill="currentColor" font-weight="500">' +
       '<line x1="330" y1="72" x2="350" y2="40" stroke="currentColor"/><text x="300" y="34">Pointe</text>' +
       '<line x1="250" y1="85" x2="250" y2="40" stroke="currentColor"/><text x="200" y="34">Lame mobile</text>' +
       '<line x1="250" y1="118" x2="250" y2="160" stroke="currentColor"/><text x="215" y="174">Lame fixe</text>' +
@@ -261,7 +263,7 @@
       return '<g transform="rotate(' + a + ' 160 210)"><rect x="148" y="40" width="24" height="150" rx="12" fill="' + l.hex + '"/></g>';
     }).join('');
     return '<svg viewBox="0 0 320 240" role="img" aria-label="Nuancier de hauteurs de ton en éventail">' + fan +
-      '<circle cx="160" cy="210" r="16" fill="' + CLOTH + '"/><circle cx="160" cy="210" r="6" fill="#f3d3a0"/></svg>';
+      '<circle cx="160" cy="210" r="16" fill="' + INK + '"/><circle cx="160" cy="210" r="6" fill="' + CLOTH + '"/></svg>';
   }
 
   root.Diagrams = {

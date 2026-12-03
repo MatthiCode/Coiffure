@@ -2,6 +2,8 @@
 
 Application web pour apprendre le métier de coiffeur·se. Elle fonctionne sur ordinateur, tablette et téléphone, et peut être installée comme une application (PWA).
 
+Le design reprend la ligne artistique de Quemen'Hair : fond blanc, noir encre `#0a0a0a`, rose `#fcb1ff` et `#fbe4fd`, police Maven Pro (dans `vendor/fonts/`), angles droits, listes à filets noirs qui se remplissent de rose au survol et menu plein écran rose sur mobile.
+
 ## Contenu
 
 | Espace | Ce qu'on y trouve |
@@ -50,7 +52,8 @@ Ces tests génèrent des mains synthétiques en mouvement (rotation, translation
 
 ```
 index.html              Page unique
-css/style.css           Styles (clair/sombre, mobile d'abord)
+css/style.css           Styles (charte Quemen'Hair, mobile d'abord)
+vendor/fonts/           Police Maven Pro
 js/app.js               Routeur (#/coupes, #/couleur…)
 js/data/*.js            Contenu pédagogique (coupes, couleur, cheveux, ciseaux)
 js/views/*.js           Écrans

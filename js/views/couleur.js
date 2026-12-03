@@ -75,7 +75,7 @@ window.Views = window.Views || {};
       '<div class="reflet-grid"></div>' +
       '<p class="small muted" style="margin-top:8px">La numérotation .1 à .7 est la plus répandue en France ; les reflets .8 et .9 varient selon les marques. Vérifiez toujours le nuancier.</p>' +
       '<h3 style="margin-top:24px">Lire une nuance</h3>' +
-      '<label class="field" style="max-width:320px"><span>Tapez une nuance (ex. 7.43, 9.1, 5.66, 6.0)</span><input type="text" inputmode="decimal" value="7.43" style="width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--text);font:500 1rem var(--font)"></label>' +
+      '<label class="field" style="max-width:320px"><span>Tapez une nuance (ex. 7.43, 9.1, 5.66, 6.0)</span><input type="text" class="text-input" inputmode="decimal" value="7.43"></label>' +
       '<div class="result-box" aria-live="polite"></div>';
     var grid = panel.querySelector('.reflet-grid');
     C.reflets.forEach(function (r) {
@@ -101,14 +101,14 @@ window.Views = window.Views || {};
       var mid = (i * 60 - 90) * Math.PI / 180;
       return '<g class="seg" data-id="' + w.id + '" tabindex="0" role="button" aria-label="' + w.name + '">' +
         '<path d="M' + p(r, a0) + ' L' + p(R, a0) + ' A' + R + ' ' + R + ' 0 0 1 ' + p(R, a1) + ' L' + p(r, a1) + ' A' + r + ' ' + r + ' 0 0 0 ' + p(r, a0) + 'Z" fill="' + w.hex + '" stroke="var(--surface)" stroke-width="3"/>' +
-        '<text x="' + (cx + 100 * Math.cos(mid)).toFixed(1) + '" y="' + (cy + 100 * Math.sin(mid) + 5).toFixed(1) + '" text-anchor="middle" font-size="14" font-weight="700" fill="#fff" style="pointer-events:none">' + w.name + '</text></g>';
+        '<text x="' + (cx + 100 * Math.cos(mid)).toFixed(1) + '" y="' + (cy + 100 * Math.sin(mid) + 5).toFixed(1) + '" text-anchor="middle" font-size="14" font-weight="500" fill="#fff" style="pointer-events:none">' + w.name + '</text></g>';
     }).join('');
     panel.innerHTML =
       '<p>L’<strong>étoile d’Oswald</strong> (cercle chromatique) place face à face les couleurs <strong>complémentaires</strong>. ' +
       'Mélangées, deux complémentaires se neutralisent et donnent un ton neutre (brun/gris). C’est le principe de la neutralisation d’un reflet indésirable.</p>' +
       '<div class="wheel-wrap"><svg viewBox="0 0 320 320" role="group" aria-label="Étoile d’Oswald">' + segs +
       '<line class="axis" x1="160" y1="160" x2="160" y2="160" stroke="var(--text)" stroke-width="3" stroke-dasharray="6 5"/>' +
-      '<circle cx="160" cy="160" r="52" fill="var(--surface)"/><text class="center" x="160" y="166" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text)">Cliquez</text></svg>' +
+      '<circle cx="160" cy="160" r="52" fill="var(--surface)"/><text class="center" x="160" y="166" text-anchor="middle" font-size="13" font-weight="500" fill="var(--text)">Cliquez</text></svg>' +
       '<div class="result-box" aria-live="polite"><h3>Choisissez le reflet à neutraliser</h3><p class="muted" style="margin:0">Cliquez sur une couleur : sa complémentaire s’affiche, avec le reflet à utiliser.</p></div></div>' +
       '<div class="callout" style="margin-top:20px"><p><strong>Couleurs primaires</strong> : jaune, rouge, bleu. <strong>Secondaires</strong> : orange (jaune + rouge), violet (rouge + bleu), vert (bleu + jaune). ' +
       'Les trois primaires mélangées donnent du brun : c’est ainsi qu’est construite une couleur naturelle.</p></div>' +
@@ -185,8 +185,8 @@ window.Views = window.Views || {};
       var chaud = reflet === '.3' || reflet === '.4' || reflet === '.5' || reflet === '.6';
 
       if (diff > 0 && etat === 'colore') {
-        tech = 'Décapage ou décoloration des longueurs, puis coloration';
-        steps.push('Une coloration n’éclaircit pas une coloration : les longueurs doivent être décapées ou décolorées jusqu’à la hauteur ' + cible + '.');
+        tech = 'Gommage ou décoloration des longueurs, puis coloration';
+        steps.push('Une coloration n’éclaircit pas une coloration : les longueurs doivent être gommées ou décolorées jusqu’à la hauteur ' + cible + '.');
         steps.push('Sur la repousse naturelle (hauteur ' + base + '), appliquer la démarche d’éclaircissement adaptée (voir volume ci-dessous).');
         steps.push('Terminer par une coloration ou une patine ' + cible + reflet + ' sur l’ensemble.');
         oxy = diff <= 1 ? '20 vol. sur la repousse' : diff === 2 ? '30 vol. sur la repousse' : 'Décoloration sur la repousse si plus de 3 tons';

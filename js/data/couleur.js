@@ -45,10 +45,10 @@ window.COULEUR = {
     { name: 'Coloration d’oxydation (permanente)', desc: 'Mélange crème colorante + oxydant. Ouvre la cuticule, éclaircit le pigment naturel et dépose des pigments qui se développent dans le cortex. Permanente : il y aura une repousse.' },
     { name: 'Décoloration', desc: 'Poudre décolorante + oxydant. Détruit la mélanine pour éclaircir fortement (jusqu’à 7–8 tons). Fait apparaître les fonds d’éclaircissement : on patine ensuite.' },
     { name: 'Patine', desc: 'Ton sur ton ou coloration douce après décoloration pour neutraliser le fond (jaune, orange) et apporter le reflet final.' },
-    { name: 'Décapage', desc: 'Élimination de pigments artificiels d’une ancienne coloration. Une coloration ne peut pas en éclaircir une autre.' }
+    { name: 'Gommage', desc: 'Élimination de pigments artificiels d’une ancienne coloration. Une coloration ne peut pas en éclaircir une autre.' }
   ],
   regles: [
-    'Une coloration n’éclaircit pas une coloration : sur cheveux déjà colorés, il faut un décapage ou une décoloration pour éclaircir.',
+    'Une coloration n’éclaircit pas une coloration : sur cheveux déjà colorés, il faut un gommage ou une décoloration pour éclaircir.',
     'On lit une nuance « 7.43 » : 7 = hauteur de ton (blond), 4 = reflet principal (cuivré), 3 = reflet secondaire (doré).',
     'Un double chiffre (7.44) signifie un reflet intensifié. Un « .0 » ou « .00 » signifie une base naturelle renforcée pour couvrir les cheveux blancs.',
     'Pour neutraliser un reflet indésirable, on utilise sa couleur complémentaire (en face sur l’étoile d’Oswald).',
@@ -61,9 +61,9 @@ window.COULEUR = {
     { q: 'Quel reflet neutralise un fond jaune indésirable ?', options: ['.1 cendré (bleu)', '.2 irisé (violet)', '.3 doré', '.4 cuivré'], answer: 1, explain: 'Le violet est complémentaire du jaune sur l’étoile d’Oswald.' },
     { q: 'Quel reflet neutralise l’orange ?', options: ['Le bleu (.1)', 'Le rouge (.6)', 'Le doré (.3)', 'Le vert (.7)'], answer: 0, explain: 'Bleu et orange sont complémentaires.' },
     { q: 'Quel est le fond d’éclaircissement d’une hauteur de ton 6 ?', options: ['Rouge', 'Orange', 'Jaune pâle', 'Vert'], answer: 1, explain: 'En éclaircissant un 6, le pigment résiduel visible est orange.' },
-    { q: 'Une cliente a une coloration 5 et veut un 8. Que faut-il faire ?', options: ['Appliquer un 8 avec oxydant 40 vol.', 'Décaper ou décolorer puis patiner', 'Appliquer un 8 avec 20 vol.', 'Faire un ton sur ton 8'], answer: 1, explain: 'Une coloration n’éclaircit pas une autre coloration.' },
+    { q: 'Une cliente a une coloration 5 et veut un 8. Que faut-il faire ?', options: ['Appliquer un 8 avec oxydant 40 vol.', 'Gommer ou décolorer puis patiner', 'Appliquer un 8 avec 20 vol.', 'Faire un ton sur ton 8'], answer: 1, explain: 'Une coloration n’éclaircit pas une autre coloration.' },
     { q: 'Quel volume d’oxydant pour couvrir des cheveux blancs dans la même hauteur ?', options: ['10 vol. (3 %)', '20 vol. (6 %)', '30 vol. (9 %)', '40 vol. (12 %)'], answer: 1, explain: 'Le 20 vol. est la référence pour la couverture des cheveux blancs.' },
     { q: 'Que doit-on faire 48 h avant une coloration d’oxydation ?', options: ['Un shampooing', 'Un test d’allergie (touche d’essai)', 'Une décoloration', 'Rien de particulier'], answer: 1, explain: 'La touche d’essai permet de détecter une allergie (notamment à la PPD).' },
-    { q: 'On veut foncer de 4 tons un cheveu décoloré. Il faut d’abord…', options: ['Pré-pigmenter', 'Décaper', 'Décolorer encore', 'Faire un lissage'], answer: 0, explain: 'Le cheveu décoloré a perdu ses pigments chauds : on les remet pour éviter un résultat terne ou verdâtre.' }
+    { q: 'On veut foncer de 4 tons un cheveu décoloré. Il faut d’abord…', options: ['Pré-pigmenter', 'Gommer', 'Décolorer encore', 'Faire un lissage'], answer: 0, explain: 'Le cheveu décoloré a perdu ses pigments chauds : on les remet pour éviter un résultat terne ou verdâtre.' }
   ]
 };

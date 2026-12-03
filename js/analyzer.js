@@ -19,7 +19,7 @@
     ring: [[13, 14], [14, 15], [15, 16]],
     pinky: [[17, 18], [18, 19], [19, 20]]
   };
-  var COLORS = { good: '#3ccf8e', warn: '#f0a640', bad: '#f0706f', thumb: '#7cc4ff', neutral: '#ffffff' };
+  var COLORS = { good: '#3ccf8e', warn: '#f0a640', bad: '#f0706f', thumb: '#fcb1ff', neutral: '#ffffff' };
 
   var landmarkerPromise = null;
   function loadLandmarker(onStatus) {
@@ -66,7 +66,7 @@
       '  <div>' +
       '    <div class="stage mirror">' +
       '      <video playsinline muted></video><canvas></canvas>' +
-      '      <div class="placeholder"><p style="font-size:2.2rem;margin:0">✂️</p>' +
+      '      <div class="placeholder"><img src="icons/mark.svg" alt="" width="40" height="46" style="margin:0 auto 14px;display:block">' +
       '        <p>La vidéo est analysée directement sur votre appareil. Aucune image n’est enregistrée ni envoyée.</p>' +
       '        <button class="btn" type="button" data-start>Activer la caméra</button></div>' +
       '      <div class="live-banner" hidden></div>' +
@@ -306,7 +306,7 @@
         btnStart.textContent = 'Réessayer';
         var reason = e && e.name === 'NotAllowedError' ? 'L’accès à la caméra a été refusé. Autorisez-le dans les réglages du navigateur puis réessayez.' :
           e && e.name === 'NotFoundError' ? 'Aucune caméra trouvée sur cet appareil.' : 'Impossible d’ouvrir la caméra (' + (e && e.name || 'erreur') + ').';
-        placeholder.querySelector('p:nth-of-type(2)').textContent = reason;
+        placeholder.querySelector('p').textContent = reason;
         return;
       }
       if (destroyed) { stopStream(); return; }
@@ -341,7 +341,7 @@
       stopStream();
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       placeholder.hidden = false;
-      placeholder.innerHTML = '<p style="font-size:2.2rem;margin:0">✂️</p><p>Caméra arrêtée.</p><button class="btn" type="button" data-start>Réactiver la caméra</button>';
+      placeholder.innerHTML = '<img src="icons/mark.svg" alt="" width="40" height="46" style="margin:0 auto 14px;display:block"><p>Caméra arrêtée.</p><button class="btn" type="button" data-start>Réactiver la caméra</button>';
       btnStart = placeholder.querySelector('[data-start]');
       btnStart.addEventListener('click', start);
       banner.hidden = true;

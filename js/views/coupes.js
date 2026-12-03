@@ -6,7 +6,7 @@ Views.coupes = function (main) {
     '<h1>Les coupes</h1>' +
     '<p class="lead">Chaque module contient une fiche technique, les étapes pas à pas, les points clés, les erreurs fréquentes et un quiz. Validez un module quand vous l’avez pratiqué.</p>' +
     '<div class="tabs" role="tablist" aria-label="Filtrer par niveau"></div>' +
-    '<div class="grid grid-3 list"></div>';
+    '<div class="plist list"></div>';
   var bar = main.querySelector('.tabs');
   var list = main.querySelector('.list');
   var current = 'Tous';
@@ -21,14 +21,16 @@ Views.coupes = function (main) {
     list.innerHTML = '';
     COUPES.filter(function (c) { return current === 'Tous' || c.level === current; }).forEach(function (c) {
       var q = Store.quizBest('coupe-' + c.id);
+      var meta = Store.isDone(c.id) ? '<span class="done-badge">✓ Validé</span>' : 'À découvrir';
+      if (q) meta += '<br>Quiz ' + q.score + '/' + q.total;
       list.appendChild(UI.el(
-        '<a class="card module-card" href="#/coupes/' + c.id + '">' +
-        '<div style="display:flex;gap:12px;align-items:center"><span class="icon" aria-hidden="true">' + c.icon + '</span>' +
-        '<div class="chips" style="margin:0"><span class="chip">' + c.level + '</span><span class="chip">' + c.duration + '</span>' +
-        (c.elevation !== null ? '<span class="chip accent">' + c.elevation + '°</span>' : '') + '</div></div>' +
-        '<h3>' + UI.esc(c.title) + '</h3><p>' + UI.esc(c.summary) + '</p>' +
-        '<div class="meta"><span>' + (Store.isDone(c.id) ? '<span class="done-badge">✓ Validé</span>' : 'À découvrir') + '</span>' +
-        '<span>' + (q ? 'Quiz ' + q.score + '/' + q.total : '') + '</span></div></a>'
+        '<a class="prow" href="#/coupes/' + c.id + '">' +
+        '<span class="prow__name">' + UI.esc(c.title) +
+        '<small class="chips" style="margin:10px 0 0"><span class="chip">' + c.level + '</span><span class="chip">' + c.duration + '</span>' +
+        (c.elevation !== null ? '<span class="chip accent">' + c.elevation + '°</span>' : '') + '</small></span>' +
+        '<span class="prow__desc">' + UI.esc(c.summary) + '</span>' +
+        '<span class="prow__meta">' + meta + '</span>' +
+        '<span class="prow__arrow" aria-hidden="true">→</span></a>'
       ));
     });
   }
@@ -62,11 +64,11 @@ Views.coupe = function (main, id) {
     '  <div class="card"><h3>Points clés</h3><ul class="keys">' + c.keys.map(function (k) { return '<li>' + UI.esc(k) + '</li>'; }).join('') + '</ul></div>' +
     '  <div class="card"><h3>Erreurs fréquentes</h3><ul class="mistakes">' + c.mistakes.map(function (k) { return '<li>' + UI.esc(k) + '</li>'; }).join('') + '</ul></div>' +
     '</div>' +
-    '<div class="callout" style="margin-top:20px"><p><strong>Rappel tenue :</strong> pendant toute la coupe, seul le pouce actionne la lame mobile. ' +
+    '<div class="callout" style="margin-top:40px"><p><strong>Rappel tenue :</strong> pendant toute la coupe, seul le pouce actionne la lame mobile. ' +
     '<a href="#/ciseaux">Vérifiez votre geste avec l’analyseur caméra.</a></p></div>' +
     '<h2>Quiz</h2><div class="quiz-slot"></div>' +
-    '<div class="card" style="margin-top:20px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between">' +
-    '  <label style="display:flex;gap:10px;align-items:center;font-weight:600;cursor:pointer"><input type="checkbox" data-done style="width:20px;height:20px;accent-color:var(--accent)"> J’ai pratiqué ce module</label>' +
+    '<div class="done-bar">' +
+    '  <label class="check"><input type="checkbox" data-done> J’ai pratiqué ce module</label>' +
     '  <div class="btn-row">' +
     (prev ? '<a class="btn ghost small" href="#/coupes/' + prev.id + '">← ' + UI.esc(prev.title) + '</a>' : '') +
     (next ? '<a class="btn small" href="#/coupes/' + next.id + '">' + UI.esc(next.title) + ' →</a>' : '') +

@@ -33,7 +33,7 @@ Views.ciseaux = function (main) {
   function analyzerTab(panel) {
     panel.innerHTML =
       '<div class="callout"><p><strong>Comment ça marche ?</strong> L’analyseur repère les 21 articulations de votre main et calcule le mouvement de chaque doigt <em>par rapport à la paume</em>. ' +
-      'Vous pouvez donc bouger la main librement : seul compte le mouvement des doigts entre eux. Le pouce (en bleu) doit bouger ; les autres doigts doivent rester verts.</p></div>';
+      'Vous pouvez donc bouger la main librement : seul compte le mouvement des doigts entre eux. Le pouce (en rose) doit bouger ; les autres doigts doivent rester verts.</p></div>';
     analyzerInstance = Analyzer.mount(panel);
   }
 
