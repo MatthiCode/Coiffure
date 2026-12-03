@@ -401,6 +401,52 @@ window.COUPES = [
     ]
   },
   {
+    id: 'taper',
+    title: 'Le taper',
+    icon: '◣',
+    level: 'Intermédiaire',
+    duration: '30 min',
+    silhouette: 'taper',
+    elevation: null,
+    summary: 'Un dégradé discret limité aux pattes et à la nuque : propre, naturel, et qui repousse bien.',
+    intro: 'Le taper raccourcit progressivement les cheveux uniquement sur les contours : les pattes (tempes) et la nuque. Le reste des côtés garde sa longueur. C’est la grande différence avec le fade, qui fait remonter le dégradé sur tout le tour de la tête. Le résultat est net mais naturel, et la coupe repousse sans « ligne » visible. On parle de low taper quand il reste très bas, de mid taper quand il monte un peu plus haut. Le taper se combine avec presque tous les dessus : middle part, frange courte, frange longue, coiffé en arrière.',
+    tools: ['Tondeuse avec sabots (0,5 à 3)', 'Tondeuse de finition', 'Ciseaux', 'Peigne de coupe', 'Brosse à cou'],
+    tech: [
+      ['Zones', 'Uniquement les pattes et la nuque, sur 2 à 4 cm de hauteur. Le reste des côtés n’est pas touché par le dégradé.'],
+      ['Différence avec le fade', 'Fade : le dégradé fait le tour complet de la tête, au-dessus des oreilles compris. Taper : seulement les contours, ce qui laisse plus de densité.'],
+      ['Longueurs', 'Exemple : côtés au sabot 3, puis 2, 1 et 0,5 tout en bas des pattes et de la nuque. Avec un skin taper, on termine à la peau.'],
+      ['Geste', 'Mouvement de bascule du poignet en remontant (on écarte la tondeuse de la tête) pour fondre chaque longueur dans la suivante.'],
+      ['Contours', 'Ligne de nuque naturelle (non carrée) et contour d’oreille propre. Le taper doit sembler « fait sans effort ».'],
+      ['Tension', '—']
+    ],
+    steps: [
+      ['Choisir la hauteur', 'Low taper (juste au-dessus du contour) ou mid taper (un peu plus haut). La hauteur maximale reste sous la ligne de l’oreille.'],
+      ['Côtés à la longueur de base', 'Couper les côtés au sabot le plus long choisi (par exemple le 3), ou aux ciseaux sur peigne pour un rendu plus doux.'],
+      ['Première transition', 'Sabot inférieur sur les pattes et la nuque uniquement, sur 3 à 4 cm, avec un mouvement de bascule.'],
+      ['Descendre progressivement', 'Sabot suivant, un peu plus bas à chaque fois. Ne jamais monter plus haut que la transition précédente.'],
+      ['Fondre les lignes', 'Effacer chaque démarcation avec le levier de la tondeuse mi-ouvert ou le sabot intermédiaire.'],
+      ['Contours', 'Tondeuse de finition : pattes, tour d’oreille, nuque. Garder une forme naturelle.'],
+      ['Raccord avec le dessus', 'Ciseaux sur peigne entre les côtés et le dessus, puis coupe du dessus selon le style choisi.']
+    ],
+    keys: [
+      'Le taper concerne seulement les pattes et la nuque.',
+      'Chaque transition est plus basse que la précédente.',
+      'Un bon taper ne laisse aucune ligne visible, même en lumière rasante.',
+      'Il repousse de manière très naturelle : c’est un argument pour les clients qui ne reviennent pas souvent.'
+    ],
+    mistakes: [
+      'Monter le sabot court trop haut : on obtient un fade involontaire.',
+      'Une transition dure par manque de bascule.',
+      'Pattes asymétriques : comparer face au miroir.',
+      'Nuque carrée trop marquée qui casse l’effet naturel.'
+    ],
+    quiz: [
+      { q: 'Où se situe le dégradé dans un taper ?', options: ['Sur tout le tour de la tête', 'Uniquement aux pattes et à la nuque', 'Sur le dessus', 'Sur la frange'], answer: 1, explain: 'Le taper ne touche que les contours, contrairement au fade.' },
+      { q: 'Quelle est la principale différence avec un fade ?', options: ['Le fade est fait aux ciseaux', 'Le fade remonte sur tout le pourtour, le taper reste sur les contours', 'Le taper se fait au rasoir', 'Il n’y a aucune différence'], answer: 1, explain: 'Le fade fait le tour complet, le taper se limite aux pattes et à la nuque.' },
+      { q: 'Comment fond-on les transitions ?', options: ['Mouvement de bascule et levier mi-ouvert', 'En appuyant fort la tondeuse', 'Avec des ciseaux à effiler à la racine', 'En mouillant beaucoup'], answer: 0, explain: 'La bascule et le levier créent une transition progressive.' }
+    ]
+  },
+  {
     id: 'homme-ciseaux',
     title: 'La coupe homme classique aux ciseaux',
     icon: '▥',
@@ -441,6 +487,147 @@ window.COUPES = [
       { q: 'En ciseaux sur peigne, la lame fixe doit être…', options: ['Parallèle au peigne', 'Perpendiculaire au peigne', 'Posée sur la peau', 'Hors du peigne'], answer: 0, explain: 'Elle suit le peigne pour couper exactement ce qui dépasse.' },
       { q: 'Quel doigt actionne les ciseaux ?', options: ['L’annulaire', 'Le pouce', 'L’index', 'Le majeur'], answer: 1, explain: 'Seul le pouce bouge : la lame fixe reste stable.' },
       { q: 'Comment vérifier les pattes ?', options: ['Face au miroir, en comparant les deux côtés', 'De dos', 'Au toucher seulement', 'Ce n’est pas utile'], answer: 0, explain: 'Le miroir permet de comparer simultanément les deux côtés.' }
+    ]
+  },
+  {
+    id: 'middle-part',
+    title: 'La middle part (raie au milieu)',
+    icon: '⋀',
+    level: 'Intermédiaire',
+    duration: '35 min',
+    silhouette: 'middlepart',
+    elevation: 90,
+    summary: 'Raie centrale et longueurs qui tombent en rideau de chaque côté du visage : la coupe « curtains ».',
+    intro: 'La middle part (ou coupe « curtains ») se porte avec une raie au milieu. Les longueurs du dessus s’ouvrent en rideau de chaque côté du front et tombent environ au niveau des pommettes ou des sourcils. Les côtés sont plus courts, souvent avec un taper. Tout repose sur le diagnostic de l’épi frontal (la raie doit pouvoir tomber au centre) et sur une sur-direction vers l’arrière qui garde de la longueur devant.',
+    tools: ['Ciseaux droits', 'Ciseaux sculpteurs', 'Peigne de coupe', 'Pinces', 'Tondeuse (côtés)'],
+    tech: [
+      ['Sectionnement', 'Raie médiane du front au sommet. Le dessus est séparé des côtés au niveau de l’angle de la tête.'],
+      ['Élévation', '90° sur le dessus pour des couches qui bougent ; 0° pour définir la longueur des rideaux devant.'],
+      ['Guide', 'Guide de longueur devant (pommettes ou sourcils), puis guide mobile vers l’arrière.'],
+      ['Projection', 'Sur-direction vers l’arrière : les mèches avant gardent plus de longueur et s’ouvrent en rideau.'],
+      ['Angle des doigts', 'En diagonale, du court (arrière) vers le long (avant) de chaque côté de la raie.'],
+      ['Tension', 'Légère devant : le rideau remonte un peu en séchant.']
+    ],
+    steps: [
+      ['Diagnostic des épis', 'Vérifier l’épi frontal et le tourbillon : la raie doit pouvoir tomber au centre. Si un épi la repousse, le prévoir au séchage (brushing) ou adapter la raie.'],
+      ['Tracer la raie médiane', 'Du milieu du front au sommet. Pincer chaque moitié.'],
+      ['Côtés', 'Ciseaux sur peigne ou sabots longs, avec un taper léger sur les contours. Garder assez de longueur pour soutenir le rideau.'],
+      ['Définir la longueur du rideau', 'Ramener les mèches avant à plat (0°) de chaque côté et couper au niveau des pommettes ou des sourcils, en diagonale.'],
+      ['Couches du dessus', 'Sections verticales à 90° avec sur-direction vers l’arrière : la longueur augmente vers l’avant.'],
+      ['Raccorder', 'Contrôle croisé entre le dessus et les côtés, symétrie des deux rideaux face au miroir.'],
+      ['Texturiser', 'Pointcut sur les pointes du rideau et légère texture sur le dessus pour que les mèches s’ouvrent.'],
+      ['Séchage', 'Sécher les racines de part et d’autre de la raie en les dirigeant vers l’extérieur, puis vers l’arrière.']
+    ],
+    keys: [
+      'La raie doit tomber au centre : l’épi frontal décide.',
+      'La sur-direction vers l’arrière crée le rideau.',
+      'Les deux rideaux doivent être parfaitement symétriques.',
+      'Le séchage des racines fait la moitié de la coupe.'
+    ],
+    mistakes: [
+      'Couper le rideau tendu et mouillé : trop court une fois sec.',
+      'Côtés trop courts qui ne soutiennent plus les longueurs.',
+      'Ignorer un épi frontal : la raie ne tient pas au milieu.',
+      'Asymétrie entre le rideau gauche et le droit.'
+    ],
+    quiz: [
+      { q: 'Comment garder de la longueur devant dans une middle part ?', options: ['Sur-diriger les mèches vers l’arrière avant de couper', 'Couper à 180° vers le sommet', 'Raser les côtés', 'Couper mouillé avec tension'], answer: 0, explain: 'La sur-direction vers l’arrière laisse les mèches avant plus longues.' },
+      { q: 'Que faut-il vérifier avant tout ?', options: ['La porosité', 'L’épi frontal et le tourbillon', 'La couleur', 'La longueur de la nuque'], answer: 1, explain: 'La raie doit pouvoir tomber naturellement au centre.' },
+      { q: 'Jusqu’où descend généralement le rideau ?', options: ['Au menton', 'Aux pommettes ou aux sourcils', 'Aux épaules', 'Au sommet du front'], answer: 1, explain: 'Le rideau encadre le visage entre les sourcils et les pommettes.' }
+    ]
+  },
+  {
+    id: 'short-fringe',
+    title: 'La short fringe (frange courte)',
+    icon: '▔',
+    level: 'Intermédiaire',
+    duration: '30 min',
+    silhouette: 'shortfringe',
+    elevation: 90,
+    summary: 'Dessus court et texturé ramené vers l’avant, frange haute sur le front : la base du crop.',
+    intro: 'La short fringe (frange courte, aussi appelée crop ou French crop) ramène le dessus vers l’avant, avec une frange courte qui s’arrête haut sur le front, à 2 ou 3 cm au-dessus des sourcils. Les côtés sont généralement en fade ou en taper. La frange peut être droite et nette, ou déstructurée par un pointcut profond (crop texturé). C’est une coupe très graphique : la ligne de frange doit être parfaitement maîtrisée.',
+    tools: ['Tondeuse avec sabots', 'Ciseaux droits', 'Ciseaux sculpteurs', 'Peigne de coupe'],
+    tech: [
+      ['Sectionnement', 'Dessus séparé des côtés au niveau de l’angle de la tête. La frange correspond au triangle avant.'],
+      ['Élévation', '90° sur le dessus ; 0° pour la ligne de frange.'],
+      ['Guide', 'Guide au sommet (3 à 5 cm), puis guide mobile vers l’avant.'],
+      ['Projection', 'Sur-direction vers l’avant : tout le dessus converge vers la frange.'],
+      ['Angle des doigts', 'Parallèle à la tête sur le dessus ; horizontal pour la frange droite.'],
+      ['Tension', 'Très légère sur la frange.']
+    ],
+    steps: [
+      ['Repérer l’épi frontal', 'Un épi marqué fait relever la frange : il faut alors laisser un peu plus de longueur.'],
+      ['Côtés', 'Fade ou taper selon la demande (voir les modules correspondants).'],
+      ['Guide du dessus', 'Couper une bande centrale du sommet vers l’avant, à 90°, à la longueur choisie.'],
+      ['Couches vers l’avant', 'Sections verticales, sur-direction vers l’avant, guide mobile.'],
+      ['Ligne de frange', 'Peigner la frange à plat vers l’avant, sans tension, et couper la ligne (droite ou légèrement arrondie).'],
+      ['Texture', 'Pointcut profond sur la frange et le dessus pour un crop texturé, ou ligne nette pour un French crop classique.'],
+      ['Raccord et finitions', 'Raccorder le dessus aux côtés aux ciseaux sur peigne. Contrôler la ligne de frange face au miroir.'],
+      ['Coiffage', 'Sécher vers l’avant, cire ou pâte mate pour séparer les mèches.']
+    ],
+    keys: [
+      'Tout le dessus converge vers l’avant.',
+      'La frange s’arrête haut sur le front, 2 à 3 cm au-dessus des sourcils.',
+      'La texture se fait au pointcut, pas en effilant à la racine.',
+      'Le raccord avec les côtés doit rester invisible.'
+    ],
+    mistakes: [
+      'Frange coupée tendue : elle remonte trop une fois sèche.',
+      'Épi frontal ignoré : la frange se dresse.',
+      'Trop effiler le dessus : effet clairsemé.',
+      'Ligne de frange de travers.'
+    ],
+    quiz: [
+      { q: 'Dans quelle direction sur-dirige-t-on le dessus d’une short fringe ?', options: ['Vers l’arrière', 'Vers l’avant', 'Vers les côtés', 'Vers le haut à 180°'], answer: 1, explain: 'Tout le dessus converge vers la frange, donc vers l’avant.' },
+      { q: 'Comment créer un crop texturé ?', options: ['Pointcut profond sur la frange et le dessus', 'Effilage à la racine', 'Coupe à 0° partout', 'Rasoir sur cheveux secs'], answer: 0, explain: 'Le pointcut profond casse la ligne et crée de la texture.' },
+      { q: 'Où s’arrête généralement une frange courte ?', options: ['Sur les sourcils', 'Haut sur le front, quelques centimètres au-dessus des sourcils', 'Sous les yeux', 'Au sommet de la tête'], answer: 1, explain: 'C’est ce qui la distingue de la frange longue.' }
+    ]
+  },
+  {
+    id: 'long-fringe',
+    title: 'La long fringe (frange longue)',
+    icon: '▼',
+    level: 'Intermédiaire',
+    duration: '35 min',
+    silhouette: 'longfringe',
+    elevation: 90,
+    summary: 'Dessus long ramené vers l’avant, frange texturée qui couvre le front jusqu’aux sourcils.',
+    intro: 'La long fringe (frange longue texturée) garde de la longueur sur le dessus, ramenée vers l’avant, avec une frange qui tombe sur le front jusqu’aux sourcils, voire plus bas. La frange s’allonge souvent vers les tempes pour se fondre dans les côtés. Les côtés peuvent être en taper ou plus longs. Le mouvement vient des couches du dessus et d’une texturisation légère des pointes.',
+    tools: ['Ciseaux droits', 'Ciseaux sculpteurs', 'Peigne de coupe', 'Pinces', 'Tondeuse (contours)'],
+    tech: [
+      ['Sectionnement', 'Dessus séparé des côtés au niveau de l’angle de la tête ; frange en triangle large jusqu’aux tempes.'],
+      ['Élévation', '90° sur le dessus ; 0° pour la longueur de frange.'],
+      ['Guide', 'Longueur de frange d’abord (centre, aux sourcils), puis guide mobile vers le sommet.'],
+      ['Projection', 'Sur-direction vers l’avant pour garder de la longueur sur la frange.'],
+      ['Angle des doigts', 'Légèrement arrondi : la frange est plus courte au centre et plus longue vers les tempes.'],
+      ['Tension', 'Aucune sur la frange : couper plus long que voulu et ajuster à sec.']
+    ],
+    steps: [
+      ['Diagnostic', 'Forme du front, épi frontal, densité. Une frange longue alourdit le visage : adapter la longueur.'],
+      ['Côtés', 'Taper sur les contours ; garder de la longueur au-dessus des oreilles pour soutenir le volume.'],
+      ['Longueur de frange', 'Peigner la frange à plat vers l’avant, couper au centre au niveau des sourcils (1 cm plus long si cheveux mouillés).'],
+      ['Arrondir vers les tempes', 'Prolonger la ligne en l’allongeant vers les tempes pour fondre la frange dans les côtés.'],
+      ['Couches du dessus', 'Sections verticales à 90°, sur-direction vers l’avant, guide mobile jusqu’au sommet.'],
+      ['Raccord', 'Contrôle croisé dessus/côtés aux ciseaux sur peigne.'],
+      ['Texturiser', 'Pointcut vertical sur la frange et légère utilisation des sculpteurs à mi-longueur pour alléger.'],
+      ['Ajuster à sec', 'Sécher vers l’avant, puis rectifier la longueur de frange au pointcut.']
+    ],
+    keys: [
+      'La frange se coupe sans tension et se rectifie à sec.',
+      'Elle est plus courte au centre et s’allonge vers les tempes.',
+      'Le dessus est sur-dirigé vers l’avant pour garder la longueur.',
+      'La texture rend la frange légère : elle ne doit pas faire « casque ».'
+    ],
+    mistakes: [
+      'Frange trop épaisse : effet casque.',
+      'Frange coupée mouillée et tendue : trop courte.',
+      'Côtés trop courts qui déséquilibrent le volume du dessus.',
+      'Effiler à la racine : les mèches courtes se dressent.'
+    ],
+    quiz: [
+      { q: 'Jusqu’où tombe généralement une long fringe ?', options: ['Haut sur le front', 'Jusqu’aux sourcils ou plus bas', 'Aux épaules', 'Elle est coiffée en arrière'], answer: 1, explain: 'C’est ce qui la distingue de la short fringe.' },
+      { q: 'Quelle forme donner à la ligne de frange ?', options: ['Plus courte au centre, plus longue vers les tempes', 'Parfaitement carrée', 'Plus longue au centre', 'En V très pointu'], answer: 0, explain: 'L’allongement vers les tempes la fond dans les côtés.' },
+      { q: 'Comment éviter l’effet casque ?', options: ['Texturiser la frange (pointcut, sculpteurs à mi-longueur)', 'Couper à 0° partout', 'Ajouter de la tension', 'Couper plus court sur les côtés'], answer: 0, explain: 'La texture allège la frange et lui donne du mouvement.' }
     ]
   },
   {

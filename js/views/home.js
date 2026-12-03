@@ -18,7 +18,7 @@ Views.home = function (main) {
     '<section class="hero">' +
     '  <div><h1 class="page-title">Apprendre le métier, <em>geste</em> après geste.</h1>' +
     '    <p class="lead">Des modules de coupe pas à pas, la colorimétrie expliquée simplement, les différents types de cheveux, et un analyseur caméra pour apprendre à tenir ses ciseaux comme un·e pro.</p>' +
-    '    <div class="btn-row"><a class="btn" href="#/coupes/fondamentaux">Commencer</a>' +
+    '    <div class="btn-row"><a class="btn" href="#/coupes/fondamentaux" data-magnetic>Commencer</a>' +
     '    <a class="btn ghost" href="#/ciseaux?onglet=analyseur">Tester ma tenue de ciseaux</a></div></div>' +
     '  <div class="hero-art">' + Diagrams.heroArt() + '</div>' +
     '</section>' +

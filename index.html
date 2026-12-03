@@ -3,22 +3,34 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Coiffure Académie</title>
+  <title>Quemen’Hair Académie</title>
   <meta name="description" content="Apprendre le métier de coiffeur : coupes, colorimétrie, types de cheveux et analyseur de tenue du ciseau par caméra.">
   <meta name="theme-color" content="#ffffff">
+  <script>var r=document.documentElement;r.classList.add('js');try{if(!sessionStorage.getItem('qa'))r.classList.add('first-visit')}catch(e){}</script>
   <link rel="manifest" href="manifest.webmanifest">
-  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="icons/icon.svg">
+  <link rel="icon" type="image/svg+xml" href="icons/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
   <link rel="preload" href="vendor/fonts/maven-pro-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <div class="cursor" aria-hidden="true"></div>
+  <!-- Préchargeur (première visite) -->
+  <div class="loader" aria-hidden="true">
+    <div class="loader__logo"><span><img class="mark" src="icons/logo-pink.svg" alt="" width="30" height="34">QUEMEN’HAIR<small>ACADÉMIE</small></span></div>
+    <div class="loader__bar"><i></i></div>
+  </div>
 
-  <header class="header">
-    <a class="logo" href="#/" aria-label="Coiffure Académie — accueil">
-      <img class="mark" src="icons/mark.svg" alt="" width="30" height="34">
-      <span>COIFFURE ACADÉMIE</span>
+  <!-- Rideau de transition entre les pages -->
+  <div class="curtain" aria-hidden="true"><span><img class="mark" src="icons/logo-green.svg" alt="" width="30" height="34">QUEMEN’HAIR<small>ACADÉMIE</small></span></div>
+
+  <div class="cursor" aria-hidden="true"><span class="cursor__label"></span></div>
+
+  <header class="header" data-header>
+    <a class="logo" href="#/" aria-label="Quemen’Hair Académie — accueil">
+      <img class="mark" src="icons/logo-pink.svg" alt="" width="30" height="34">
+      <span>QUEMEN’HAIR <small>ACADÉMIE</small></span>
     </a>
     <nav class="nav" aria-label="Navigation principale">
       <a href="#/" class="nav__link" data-nav="home"><span data-text="Accueil">Accueil</span></a>
@@ -45,24 +57,28 @@
 
   <footer class="footer">
     <div class="footer__inner">
-      <div>
-        <img class="mark" src="icons/mark.svg" alt="" width="40" height="46">
-        <p class="footer__logo">COIFFURE ACADÉMIE</p>
-        <p class="footer__tag">Apprendre le métier, geste après geste.</p>
+      <div class="footer__col">
+        <img class="mark" src="icons/logo-pink.svg" alt="" width="40" height="46">
+        <p class="footer__logo">QUEMEN’HAIR</p>
+        <p class="footer__tag">Académie — à en tomber par terre</p>
       </div>
-      <div>
+      <div class="footer__col">
         <h2 class="footer__title">Apprendre</h2>
         <p><a class="flink" href="#/coupes">Les coupes</a><br><a class="flink" href="#/couleur">La colorimétrie</a><br>
           <a class="flink" href="#/cheveux">Les types de cheveux</a><br><a class="flink" href="#/ciseaux">L’atelier ciseaux</a></p>
       </div>
-      <div>
+      <div class="footer__col">
         <h2 class="footer__title">À savoir</h2>
         <p>Suivez toujours les fiches techniques des fabricants et les consignes de votre formateur·rice.</p>
       </div>
     </div>
-    <p class="footer__legal">Coiffure Académie — support d’apprentissage. Votre progression reste sur cet appareil.</p>
+    <p class="footer__legal">Quemen’Hair Académie — support d’apprentissage. Votre progression reste sur cet appareil.</p>
   </footer>
 
+  <script src="vendor/gsap.min.js"></script>
+  <script src="vendor/ScrollTrigger.min.js"></script>
+  <script src="vendor/SplitText.min.js"></script>
+  <script src="vendor/lenis.min.js"></script>
   <script src="js/store.js"></script>
   <script src="js/ui.js"></script>
   <script src="js/data/coupes.js"></script>
@@ -77,6 +93,7 @@
   <script src="js/views/couleur.js"></script>
   <script src="js/views/cheveux.js"></script>
   <script src="js/views/ciseaux.js"></script>
+  <script src="js/motion.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>

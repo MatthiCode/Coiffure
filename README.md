@@ -1,14 +1,16 @@
-# Coiffure Académie
+# Quemen’Hair Académie
 
 Application web pour apprendre le métier de coiffeur·se. Elle fonctionne sur ordinateur, tablette et téléphone, et peut être installée comme une application (PWA).
 
-Le design reprend la ligne artistique de Quemen'Hair : fond blanc, noir encre `#0a0a0a`, rose `#fcb1ff` et `#fbe4fd`, police Maven Pro (dans `vendor/fonts/`), angles droits, listes à filets noirs qui se remplissent de rose au survol et menu plein écran rose sur mobile.
+Le design reprend la ligne artistique de Quemen'Hair : fond blanc, noir encre `#0a0a0a`, rose `#fcb1ff` et `#fbe4fd`, police Maven Pro (dans `vendor/fonts/`), angles droits, listes à filets noirs qui se remplissent de rose au survol et menu plein écran rose sur mobile. Les logos (`icons/`) sont ceux de Quemen'Hair.
+
+Les transitions reprennent aussi celles du site Quemen'Hair : écran de chargement à la première visite, rideau rose avec le logo vert entre les pages, titres révélés ligne par ligne, apparition des blocs au défilement, défilement doux et curseur personnalisé. Elles utilisent GSAP (ScrollTrigger, SplitText) et Lenis, copiés dans `vendor/`. Elles sont désactivées quand le système demande de réduire les animations.
 
 ## Contenu
 
 | Espace | Ce qu'on y trouve |
 | --- | --- |
-| **Coupes** | 12 modules : fondamentaux (avec un simulateur d'élévation 0°→180°), carré droit, carré plongeant, carré gradué, couches uniformes, couches longues, franges, pixie, dégradé homme (fade), coupe homme aux ciseaux, cheveux bouclés à sec, effilage et texturisation. Chaque module contient une fiche technique, les étapes, les points clés, les erreurs fréquentes et un quiz. |
+| **Coupes** | 16 modules : fondamentaux (avec un simulateur d'élévation 0°→180°), carré droit, carré plongeant, carré gradué, couches uniformes, couches longues, franges, pixie, dégradé homme (fade), taper, coupe homme aux ciseaux, middle part, short fringe, long fringe, cheveux bouclés à sec, effilage et texturisation. Chaque module contient une fiche technique, les étapes, les points clés, les erreurs fréquentes et un quiz. |
 | **Colorimétrie** | Les hauteurs de ton 1 à 10 avec leur fond d'éclaircissement, les reflets et un décodeur de nuance (ex. 7.43), une étoile d'Oswald interactive pour la neutralisation, les oxydants et les familles de coloration, un calculateur de démarche et un quiz. |
 | **Types de cheveux** | Les textures 1A à 4C illustrées, la structure du cheveu, le cycle pilaire, les propriétés (diamètre, densité, porosité, élasticité), l'implantation, un outil de diagnostic et un quiz. |
 | **Atelier ciseaux** | L'anatomie des ciseaux, la tenue correcte étape par étape, la tenue en paume, les erreurs, des exercices et un **analyseur caméra**. |
@@ -27,7 +29,7 @@ Fonctionnement (`js/grip-analysis.js`) :
 4. Chaque ouverture-fermeture est détectée sur l'axe principal du mouvement du pouce. Une **série de 10 coupes** donne un pourcentage de coupes propres et indique le doigt qui bouge le plus souvent.
 5. L'analyseur contrôle aussi que l'index est allongé le long de la branche.
 
-Les doigts sont colorés en direct sur la vidéo : le pouce en bleu, les autres doigts en vert s'ils sont stables, en orange ou en rouge s'ils bougent.
+Les doigts sont colorés en direct sur la vidéo : le pouce en rose, les autres doigts en vert s'ils sont stables, en orange ou en rouge s'ils bougent.
 
 > L'analyseur est une aide à l'entraînement. Il ne remplace pas l'œil d'un·e formateur·rice. Les seuils ont été validés sur des mouvements simulés et devront peut-être être ajustés après des essais avec de vrais ciseaux.
 
@@ -53,8 +55,11 @@ Ces tests génèrent des mains synthétiques en mouvement (rotation, translation
 ```
 index.html              Page unique
 css/style.css           Styles (charte Quemen'Hair, mobile d'abord)
+vendor/                 GSAP, ScrollTrigger, SplitText, Lenis
 vendor/fonts/           Police Maven Pro
+icons/                  Logos et icônes Quemen'Hair
 js/app.js               Routeur (#/coupes, #/couleur…)
+js/motion.js            Transitions et animations
 js/data/*.js            Contenu pédagogique (coupes, couleur, cheveux, ciseaux)
 js/views/*.js           Écrans
 js/diagrams.js          Illustrations SVG générées en code

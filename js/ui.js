@@ -101,6 +101,7 @@
       panel.innerHTML = '';
       var item = items.filter(function (t) { return t.id === id; })[0] || items[0];
       item.render(panel);
+      if (window.Motion) Motion.panel(panel);
       try { history.replaceState(null, '', location.hash.split('?')[0] + '?onglet=' + item.id); } catch (e) { /* ignore */ }
     }
     items.forEach(function (t) {

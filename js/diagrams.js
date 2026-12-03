@@ -71,6 +71,29 @@
       front: '<path d="M63 98 Q58 40 100 38 Q142 40 137 98 L133 86 Q128 62 100 58 Q72 62 67 86Z" fill="' + HAIR + '"/>' +
         '<path d="M82 40 Q80 50 82 60" stroke="' + SKIN_SHADE + '" stroke-width="1.6" fill="none"/>'
     },
+    taper: {
+      back: '',
+      front: '<defs><linearGradient id="taperG__ID" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + HAIR + '"/><stop offset=".55" stop-color="' + HAIR + '"/><stop offset="1" stop-color="' + HAIR + '" stop-opacity="0.08"/></linearGradient></defs>' +
+        '<path d="M63 84 L62 122 L69 122 L70 84Z M137 84 L138 122 L131 122 L130 84Z" fill="url(#taperG__ID)"/>' +
+        '<path d="M62 96 Q56 34 100 32 Q144 34 138 96 Q132 70 112 62 Q92 56 76 64 Q66 74 62 96Z" fill="' + HAIR + '"/>'
+    },
+    middlepart: {
+      back: '<path d="M60 116 Q52 42 100 36 Q148 42 140 116 L134 100 Q100 80 66 100Z" fill="' + HAIR + '"/>',
+      front: '<path d="M100 40 Q70 42 62 92 Q62 108 68 116 Q70 86 82 70 Q92 56 100 50Z" fill="' + HAIR + '"/>' +
+        '<path d="M100 40 Q130 42 138 92 Q138 108 132 116 Q130 86 118 70 Q108 56 100 50Z" fill="' + HAIR + '"/>' +
+        '<path d="M86 52 Q74 70 70 104 M114 52 Q126 70 130 104" stroke="' + HAIR_LIGHT + '" stroke-width="2" fill="none" stroke-linecap="round"/>'
+    },
+    shortfringe: {
+      back: '',
+      front: '<defs><linearGradient id="sfG__ID" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + HAIR + '"/><stop offset="1" stop-color="' + HAIR + '" stop-opacity="0.05"/></linearGradient></defs>' +
+        '<path d="M64 80 L64 118 L70 118 L70 80Z M136 80 L136 118 L130 118 L130 80Z" fill="url(#sfG__ID)"/>' +
+        '<path d="M64 84 Q60 34 100 32 Q140 34 136 84 L130 76 L126 72 L120 75 L114 71 L108 75 L100 71 L92 75 L86 71 L80 75 L74 72 L69 77Z" fill="' + HAIR + '"/>'
+    },
+    longfringe: {
+      back: '<path d="M60 112 Q52 42 100 36 Q148 42 140 112 L134 98 Q100 80 66 98Z" fill="' + HAIR + '"/>',
+      front: '<path d="M62 104 Q58 40 100 36 Q142 40 138 104 L132 96 L127 104 L120 95 L114 101 L108 93 L100 99 L92 93 L86 101 L80 95 L73 104 L68 96Z" fill="' + HAIR + '"/>' +
+        '<path d="M80 50 Q78 72 82 92 M100 46 Q99 70 100 94 M120 50 Q122 72 118 92" stroke="' + HAIR_LIGHT + '" stroke-width="2" fill="none" stroke-linecap="round"/>'
+    },
     boucles: { back: '__CURLS__', front: '__CURLS_FRONT__' },
     effilage: {
       back: '<path d="M54 150 L54 96 Q54 40 100 40 Q146 40 146 96 L146 150 L140 158 L136 148 L130 160 L124 150 L76 150 L70 160 L64 148 L60 158 Z" fill="' + HAIR + '"/>',

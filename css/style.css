@@ -122,6 +122,7 @@ em { font-style: normal; background: var(--hl); }
   font-size: 24px; font-weight: 500; letter-spacing: .005em; line-height: 1;
   white-space: nowrap; text-decoration: none; position: relative;
 }
+.logo small { font-size: .58em; color: var(--pink-deep); letter-spacing: .06em; margin-left: 2px; }
 .logo .mark { height: 30px; width: auto; flex: none; transition: transform .8s var(--ease-out); }
 .logo:hover .mark { transform: rotate(-12deg) scale(1.08); }
 .logo::after {
@@ -176,9 +177,6 @@ main {
   outline: none;
 }
 main:focus, main:focus-visible { outline: none; }
-main > h1, .page-title { animation: rise 1s var(--ease-out) both; }
-main > .lead { animation: rise 1s .08s var(--ease-out) both; }
-@keyframes rise { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: none; } }
 
 .lead { font-size: clamp(18px, 1.6vw, 21px); line-height: 1.4; max-width: 600px; color: var(--ink); margin-bottom: 1.6em; }
 .muted { color: var(--muted); }
@@ -509,3 +507,28 @@ details summary { cursor: pointer; }
 .steps li { row-gap: 4px; }
 .tabs:has(+ .plist) { border-bottom: 0; margin-bottom: 12px; }
 [hidden] { display: none !important; }
+
+/* ------------------------------------------------------------
+   Transitions (reprises de Quemen'Hair)
+   ------------------------------------------------------------ */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+.lenis.lenis-stopped { overflow: hidden; }
+
+.line-mask { overflow: hidden; padding-bottom: .12em; margin-bottom: -.12em; }
+
+.loader { position: fixed; inset: 0; z-index: 100; display: none; place-items: center; background: var(--white); }
+.first-visit .loader { display: grid; }
+.loader__logo { font-size: clamp(28px, 6vw, 56px); letter-spacing: .01em; overflow: hidden; padding-bottom: .1em; text-align: center; }
+.loader__logo span { display: block; }
+.loader__logo small { display: block; font-size: .36em; color: var(--pink-deep); letter-spacing: .14em; margin-top: 6px; }
+.loader__bar { position: absolute; left: 50%; bottom: 18vh; width: min(220px, 50vw); height: 3px; transform: translateX(-50%); background: var(--pink-soft); overflow: hidden; }
+.loader__bar i { display: block; width: 100%; height: 100%; background: var(--pink); transform: scaleX(0); transform-origin: left; }
+.loader .mark, .curtain .mark { height: clamp(52px, 8vw, 78px); width: auto; margin: 0 auto 18px; display: block; }
+
+.curtain { position: fixed; inset: 0; z-index: 95; display: none; place-items: center; background: var(--pink); pointer-events: none; color: #114732; }
+.curtain span { font-size: clamp(26px, 5vw, 48px); letter-spacing: .01em; text-align: center; }
+.curtain small { display: block; font-size: .4em; letter-spacing: .14em; margin-top: 6px; }
+
+.cursor__label { position: absolute; inset: 0; display: grid; place-items: center; font-size: 14px; color: var(--ink); opacity: 0; white-space: nowrap; }

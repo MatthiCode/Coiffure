@@ -66,7 +66,7 @@
       '  <div>' +
       '    <div class="stage mirror">' +
       '      <video playsinline muted></video><canvas></canvas>' +
-      '      <div class="placeholder"><img src="icons/mark.svg" alt="" width="40" height="46" style="margin:0 auto 14px;display:block">' +
+      '      <div class="placeholder"><img src="icons/logo-pink.svg" alt="" width="40" height="46" style="margin:0 auto 14px;display:block">' +
       '        <p>La vidéo est analysée directement sur votre appareil. Aucune image n’est enregistrée ni envoyée.</p>' +
       '        <button class="btn" type="button" data-start>Activer la caméra</button></div>' +
       '      <div class="live-banner" hidden></div>' +
@@ -341,7 +341,7 @@
       stopStream();
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       placeholder.hidden = false;
-      placeholder.innerHTML = '<img src="icons/mark.svg" alt="" width="40" height="46" style="margin:0 auto 14px;display:block"><p>Caméra arrêtée.</p><button class="btn" type="button" data-start>Réactiver la caméra</button>';
+      placeholder.innerHTML = '<img src="icons/logo-pink.svg" alt="" width="40" height="46" style="margin:0 auto 14px;display:block"><p>Caméra arrêtée.</p><button class="btn" type="button" data-start>Réactiver la caméra</button>';
       btnStart = placeholder.querySelector('[data-start]');
       btnStart.addEventListener('click', start);
       banner.hidden = true;

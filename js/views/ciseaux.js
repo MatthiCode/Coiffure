@@ -47,7 +47,7 @@ Views.ciseaux = function (main) {
   main.querySelector('[data-goto]').addEventListener('click', function (e) {
     e.preventDefault();
     tabs.show('analyseur');
-    slot.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    Motion.scrollTo(slot);
   });
 
   function stopAnalyzer() {
