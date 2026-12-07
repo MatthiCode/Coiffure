@@ -107,18 +107,30 @@ window.Motion = (function () {
   var leaving = false, curtainUp = false;
   function pathOf(hash) { return (hash || '#/').replace(/^#/, '').split('?')[0].replace(/\/$/, '') || '/'; }
 
+  function lowerCurtain() {
+    curtainUp = false;
+    gsap.to(curtain, {
+      yPercent: -100, duration: 1, ease: 'power4.inOut', delay: 0.05, overwrite: true,
+      onComplete: function () { gsap.set(curtain, { display: 'none' }); lenis.start(); }
+    });
+  }
+
   function go(href) {
     if (leaving) return;
     leaving = true;
     lenis.stop();
     gsap.set(curtain, { display: 'grid' });
     gsap.fromTo(curtain, { yPercent: 100 }, {
-      yPercent: 0, duration: 0.85, ease: 'power4.inOut',
+      yPercent: 0, duration: 0.85, ease: 'power4.inOut', overwrite: true,
       onComplete: function () {
         curtainUp = true;
         leaving = false;
+        var token = pageToken;
         if (location.hash === href) window.dispatchEvent(new HashChangeEvent('hashchange'));
         else location.hash = href;
+        // Filet de sécurité : si la page n’a pas été affichée (erreur, ancienne version en cache…),
+        // on relève quand même le rideau au lieu de rester bloqué dessus.
+        setTimeout(function () { if (curtainUp && token === pageToken) lowerCurtain(); }, 1200);
       }
     });
   }
@@ -202,12 +214,8 @@ window.Motion = (function () {
     ctx = gsap.context(function () {}, main);
     var delay = 0.1;
     if (curtainUp) {
-      curtainUp = false;
       delay = 0.45;
-      gsap.to(curtain, {
-        yPercent: -100, duration: 1, ease: 'power4.inOut', delay: 0.05,
-        onComplete: function () { gsap.set(curtain, { display: 'none' }); lenis.start(); }
-      });
+      lowerCurtain();
     }
     ready.then(function () {
       if (token !== pageToken || !ctx) return;

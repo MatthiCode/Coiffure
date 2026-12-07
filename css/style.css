@@ -532,3 +532,59 @@ html.lenis, html.lenis body { height: auto; }
 .curtain small { display: block; font-size: .4em; letter-spacing: .14em; margin-top: 6px; }
 
 .cursor__label { position: absolute; inset: 0; display: grid; place-items: center; font-size: 14px; color: var(--ink); opacity: 0; white-space: nowrap; }
+
+/* ------------------------------------------------------------
+   Icônes Papicons et petits « i » du lexique
+   ------------------------------------------------------------ */
+.ico { width: 1em; height: 1em; flex: none; vertical-align: -0.14em; }
+.chip .ico { width: 14px; height: 14px; }
+.btn .ico { width: 1.05em; height: 1.05em; }
+.breadcrumb a { display: inline-flex; align-items: center; gap: 8px; }
+.prow__arrow .ico { width: 30px; height: 30px; vertical-align: middle; }
+.done-badge { display: inline-flex; align-items: center; gap: 6px; }
+.tools { display: flex; gap: 10px; align-items: flex-start; }
+.tools > .ico { width: 18px; height: 18px; margin-top: 2px; color: var(--pink-deep); }
+.h-ico { display: flex; align-items: center; gap: 10px; }
+.h-ico .ico { width: 24px; height: 24px; color: var(--pink-deep); }
+.h-ico.bad .ico { color: var(--bad); }
+.callout--ico { display: flex; gap: 14px; align-items: flex-start; }
+.callout--ico > .ico { width: 22px; height: 22px; margin-top: 2px; color: var(--pink-deep); }
+.keys li::before, .mistakes li::before {
+  content: ""; width: 18px; height: 18px; top: .22em;
+  -webkit-mask: var(--m) center / contain no-repeat; mask: var(--m) center / contain no-repeat;
+}
+.keys li::before { --m: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M18.953 3.992a2.05 2.05 0 0 1 1.496.447c.428.342.705.834.764 1.36a1.9 1.9 0 0 1-.451 1.45l-.5.585-8.991 10.519-.5.585c-.251.292-.614.474-1.003.511a1.5 1.5 0 0 1-.745-.118 1.4 1.4 0 0 1-.484-.27l-.258-.222-4.637-4.002-.258-.223a1.79 1.79 0 0 1-.639-1.362c0-.53.236-1.063.639-1.466s.936-.638 1.466-.637c.53-.001 1.015.234 1.362.637l.223.258 3.077 3.566 7.664-10.244.46-.615a1.9 1.9 0 0 1 1.315-.759'%3E%3C/path%3E%3C/svg%3E"); background: var(--pink-deep); }
+.mistakes li::before { --m: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M17.958 3.958c.53 0 1.059.23 1.456.628.397.397.628.926.628 1.456s-.23 1.02-.628 1.372l-.317.282L14.253 12l4.844 4.304.317.282c.397.353.628.841.628 1.372 0 .53-.23 1.059-.628 1.456-.397.397-.926.628-1.456.628s-1.02-.23-1.372-.628l-.282-.317L12 14.253l-4.304 4.844-.282.317a1.82 1.82 0 0 1-1.372.628c-.53 0-1.059-.23-1.456-.628-.398-.397-.628-.926-.628-1.456s.23-1.02.628-1.372l.317-.282L9.746 12 4.903 7.696l-.317-.282a1.82 1.82 0 0 1-.628-1.372c0-.53.23-1.059.628-1.456.397-.398.926-.628 1.456-.628s1.02.23 1.372.628l.282.317L12 9.746l4.304-4.843.282-.317a1.82 1.82 0 0 1 1.372-.628'%3E%3C/path%3E%3C/svg%3E"); background: var(--bad); width: 15px; height: 15px; top: .3em; }
+
+.term { white-space: nowrap; text-decoration: underline dotted var(--pink-deep) 1.5px; text-underline-offset: .22em; }
+.term__i {
+  position: relative; display: inline-grid; place-items: center;
+  width: 1em; height: 1em; margin: 0 0 0 .2em; padding: 0; border: 0; background: none;
+  color: var(--pink-deep); cursor: pointer; vertical-align: -0.12em;
+  transition: color .25s, transform .35s var(--ease-out);
+}
+.term__i::after { content: ""; position: absolute; inset: -10px -8px; }
+.term__i .ico { width: .92em; height: .92em; vertical-align: 0; }
+.term__i:hover, .term__i[aria-expanded="true"] { color: var(--ink); transform: scale(1.15); }
+.term__i:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+.tip {
+  position: fixed; z-index: 80; top: 0; left: 0;
+  width: min(340px, calc(100vw - 32px)); padding: 16px 18px 18px;
+  background: var(--white); color: var(--ink); border: 1px solid var(--ink);
+  box-shadow: 6px 6px 0 var(--pink);
+  font-size: 15px; line-height: 1.5; text-align: left; white-space: normal;
+  opacity: 0; transform: translateY(6px); transition: opacity .25s, transform .35s var(--ease-out);
+}
+.tip.is-above { transform: translateY(-6px); }
+.tip.is-open { opacity: 1; transform: none; }
+.tip__head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 8px; }
+.tip__title { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; font-size: 17px; color: var(--pink-deep); }
+.tip__title .ico { width: 18px; height: 18px; }
+.tip__close { flex: none; display: grid; place-items: center; width: 28px; height: 28px; margin: -4px -6px 0 0; padding: 0; border: 0; background: none; color: var(--ink); cursor: pointer; }
+.tip__close .ico { width: 14px; height: 14px; }
+.tip__close:hover { color: var(--pink-deep); }
+.tip p { margin: 0; }
+.tip__link { display: inline-flex; align-items: center; gap: 6px; margin-top: 12px; font-weight: 500; color: var(--ink); text-decoration: none; background: linear-gradient(var(--pink), var(--pink)) 0 100% / 100% 2px no-repeat; }
+.tip__link:hover { background-size: 100% 100%; }
+@media (prefers-reduced-motion: reduce) { .tip, .term__i { transition: none; } }

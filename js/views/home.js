@@ -31,7 +31,7 @@ Views.home = function (main) {
     '<div class="plist">' + rows.map(function (r) {
       return '<a class="prow" href="' + r.href + '"><span class="prow__name">' + r.name + '</span>' +
         '<span class="prow__desc">' + UI.esc(r.text) + '</span><span class="prow__meta">' + UI.esc(r.meta) + '</span>' +
-        '<span class="prow__arrow" aria-hidden="true">→</span></a>';
+        '<span class="prow__arrow" aria-hidden="true">' + Icons.svg('right') + '</span></a>';
     }).join('') + '</div>' +
     '<h2 style="margin-bottom:36px">Parcours conseillé</h2>' +
     '<ol class="path">' +

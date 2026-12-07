@@ -63,7 +63,7 @@
       fb.innerHTML =
         '<div class="callout ' + (ok ? 'ok' : 'bad') + '"><p><strong>' + (ok ? 'Bonne réponse !' : 'Pas tout à fait.') + '</strong> ' +
         esc(item.explain || '') + '</p></div>';
-      var next = el('<button class="btn" type="button">' + (i + 1 < order.length ? 'Question suivante →' : 'Voir mon résultat') + '</button>');
+      var next = el('<button class="btn" type="button">' + (i + 1 < order.length ? 'Question suivante' + Icons.svg('right') : 'Voir mon résultat') + '</button>');
       next.addEventListener('click', function () {
         i++;
         if (i < order.length) renderQuestion(); else renderEnd();

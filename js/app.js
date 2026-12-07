@@ -41,7 +41,13 @@
     if (!route) {
       main.innerHTML = '<h1>Page introuvable</h1><p><a href="#/">Retour à l’accueil</a></p>';
     } else {
-      current = route.view(match) || null;
+      try {
+        current = route.view(match) || null;
+      } catch (err) {
+        // Une erreur dans un écran ne doit jamais laisser l’application bloquée sur le rideau.
+        console.error(err);
+        main.innerHTML = '<h1>Oups</h1><p>Cette page n’a pas pu s’afficher. Rechargez la page ; si le problème continue, videz le cache du navigateur.</p><p><a href="#/">Retour à l’accueil</a></p>';
+      }
     }
     document.querySelectorAll('[data-nav]').forEach(function (a) {
       if (route && a.dataset.nav === route.nav) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
