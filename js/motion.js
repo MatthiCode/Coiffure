@@ -151,7 +151,7 @@ window.Motion = (function () {
   // ---------- Révélations dans une page ----------
   var ctx = null, panelCtxs = [], pageToken = 0;
   var FADE = '.prow, .stat, .path li, .card, .steps li, .texture, .grip-step, .reflet, .figure, .result-box, .quiz, ' +
-    '.table-wrap, .levels, .wheel-wrap, .hero-art, .callout, .done-bar, .kv';
+    '.table-wrap, .levels, .wheel-wrap, .hero-art, .callout, .done-bar, .kv, .video';
 
   function reveal(scope, delay) {
     var vh = window.innerHeight;

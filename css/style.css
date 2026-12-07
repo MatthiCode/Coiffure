@@ -588,3 +588,35 @@ html.lenis, html.lenis body { height: auto; }
 .tip__link { display: inline-flex; align-items: center; gap: 6px; margin-top: 12px; font-weight: 500; color: var(--ink); text-decoration: none; background: linear-gradient(var(--pink), var(--pink)) 0 100% / 100% 2px no-repeat; }
 .tip__link:hover { background-size: 100% 100%; }
 @media (prefers-reduced-motion: reduce) { .tip, .term__i { transition: none; } }
+
+/* ------------------------------------------------------------
+   Tutos vidéo
+   ------------------------------------------------------------ */
+.videos__intro { max-width: 640px; margin: -8px 0 24px; }
+.videos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; }
+.video__frame {
+  position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; padding: 0; border: 0;
+  overflow: hidden; background: var(--ink); cursor: pointer;
+}
+/* Les miniatures YouTube sont en 4:3 avec des bandes noires : un léger zoom les fait disparaître du cadre 16:9. */
+.video__frame img { width: 100%; height: 100%; object-fit: cover; display: block; transform: scale(1.03); transition: transform .8s var(--ease-out), opacity .4s; }
+.video__frame:hover img, .video__frame:focus-visible img { transform: scale(1.08); opacity: .85; }
+.video__frame:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.video__frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.video__play {
+  position: absolute; left: 50%; top: 50%; display: grid; place-items: center;
+  width: 72px; height: 72px; margin: -36px 0 0 -36px; background: var(--pink); color: var(--ink);
+  transition: transform .5s var(--ease-out), background .3s;
+}
+.video__play .ico { width: 30px; height: 30px; margin-left: 3px; }
+.video__frame:hover .video__play, .video__frame:focus-visible .video__play { transform: scale(1.12); background: var(--white); }
+.video__meta { padding-top: 14px; }
+.video__title { margin: 0 0 4px; font-size: 18px; font-weight: 500; line-height: 1.3; }
+.video__title .chip { vertical-align: 2px; margin-left: 4px; font-size: 11px; padding: 1px 6px 2px; }
+.video__channel { margin: 0; font-size: 14px; color: var(--muted); }
+.video__channel a, .videos__more a { color: var(--ink); text-decoration: none; background: linear-gradient(var(--pink), var(--pink)) 0 100% / 100% 2px no-repeat; transition: background-size .4s var(--ease-out); }
+.video__channel a:hover, .videos__more a:hover { background-size: 100% 100%; }
+.video__channel .ico { width: 13px; height: 13px; }
+.videos__more { margin: 24px 0 0; }
+.videos__more a { display: inline-flex; align-items: center; gap: 8px; font-size: 16px; }
+@media (max-width: 720px) { .videos { grid-template-columns: 1fr; gap: 24px; } }

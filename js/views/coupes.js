@@ -1,5 +1,50 @@
 window.Views = window.Views || {};
 
+/* Tutos YouTube d’un module : miniature cliquable, la vidéo ne se charge (depuis YouTube) qu’au clic. */
+function videosSection(c) {
+  var t = window.TUTOS && TUTOS[c.id];
+  if (!t || !t.videos.length) return '';
+  return '<h2>Tutos vidéo</h2>' +
+    '<p class="small muted videos__intro">Des démonstrations trouvées sur YouTube pour voir le geste en vrai. La vidéo se charge depuis YouTube quand vous appuyez sur lecture.</p>' +
+    '<div class="videos">' + t.videos.map(function (v) {
+      var watch = 'https://www.youtube.com/watch?v=' + v.id;
+      return '<article class="video" data-video="' + UI.esc(v.id) + '">' +
+        '<button type="button" class="video__frame" aria-label="Lire la vidéo : ' + UI.esc(v.titre) + '">' +
+        '<img src="https://i.ytimg.com/vi/' + encodeURIComponent(v.id) + '/hqdefault.jpg" alt="" loading="lazy" referrerpolicy="no-referrer">' +
+        '<span class="video__play">' + Icons.svg('play') + '</span></button>' +
+        '<div class="video__meta"><h3 class="video__title">' + UI.esc(v.titre) + (v.lang === 'en' ? ' <span class="chip" title="Vidéo en anglais">EN</span>' : '') + '</h3>' +
+        '<p class="video__channel">' + UI.esc(v.chaine) + ' · <a href="' + watch + '" target="_blank" rel="noopener">Ouvrir sur YouTube ' + Icons.svg('external') + '</a></p></div>' +
+        '</article>';
+    }).join('') + '</div>' +
+    '<p class="small videos__more"><a href="https://www.youtube.com/results?search_query=' + encodeURIComponent(t.recherche) + '" target="_blank" rel="noopener">' +
+    Icons.svg('search') + 'Plus de tutos sur YouTube</a></p>';
+}
+
+function bindVideos(main) {
+  main.querySelectorAll('.video').forEach(function (card) {
+    var id = card.getAttribute('data-video');
+    var img = card.querySelector('img');
+    // Vidéo supprimée : YouTube renvoie une miniature grise de 120 px de large, ou rien du tout.
+    function check() { if (img.naturalWidth && img.naturalWidth <= 120) card.remove(); }
+    img.addEventListener('load', check);
+    img.addEventListener('error', function () { if (navigator.onLine !== false) card.remove(); });
+    if (img.complete) check();
+    card.querySelector('.video__frame').addEventListener('click', function () {
+      var title = card.querySelector('.video__title').textContent;
+      var iframe = document.createElement('iframe');
+      iframe.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(id) + '?autoplay=1&rel=0&hl=fr';
+      iframe.title = title;
+      iframe.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      iframe.allowFullscreen = true;
+      iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+      var holder = document.createElement('div');
+      holder.className = 'video__frame is-playing';
+      holder.appendChild(iframe);
+      this.replaceWith(holder);
+    });
+  });
+}
+
 /* Puces niveau, durée et élévation d’un module, avec leurs icônes. */
 function coupeChips(c, short) {
   return '<span class="chip">' + Icons.svg('level') + c.level + '</span><span class="chip">' + Icons.svg('clock') + c.duration + '</span>' +
@@ -70,6 +115,7 @@ Views.coupe = function (main, id) {
     '<div class="card"><dl class="kv">' + c.tech.map(function (t) { return '<dt>' + tech(t[0]) + '</dt><dd>' + tech(t[1]) + '</dd>'; }).join('') + '</dl></div>' +
     '<h2>Étapes</h2>' +
     '<ol class="steps">' + c.steps.map(function (s) { return '<li><h4>' + UI.esc(s[0]) + '</h4><p>' + steps(s[1]) + '</p></li>'; }).join('') + '</ol>' +
+    videosSection(c) +
     '<div class="grid grid-2">' +
     '  <div class="card"><h3 class="h-ico">' + Icons.svg('checkCircle') + 'Points clés</h3><ul class="keys">' + c.keys.map(function (k) { return '<li>' + notes(k) + '</li>'; }).join('') + '</ul></div>' +
     '  <div class="card"><h3 class="h-ico bad">' + Icons.svg('alert') + 'Erreurs fréquentes</h3><ul class="mistakes">' + c.mistakes.map(function (k) { return '<li>' + notes(k) + '</li>'; }).join('') + '</ul></div>' +
@@ -86,6 +132,7 @@ Views.coupe = function (main, id) {
 
   if (c.id === 'fondamentaux') Diagrams.elevationExplorer(main.querySelector('.explorer'));
   UI.quiz(main.querySelector('.quiz-slot'), c.quiz, 'coupe-' + c.id);
+  bindVideos(main);
   var cb = main.querySelector('[data-done]');
   cb.checked = Store.isDone(c.id);
   cb.addEventListener('change', function () { Store.setDone(c.id, cb.checked); });

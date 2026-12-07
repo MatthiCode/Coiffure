@@ -10,7 +10,7 @@ Les transitions reprennent aussi celles du site Quemen'Hair : écran de chargeme
 
 | Espace | Ce qu'on y trouve |
 | --- | --- |
-| **Coupes** | 16 modules : fondamentaux (avec un simulateur d'élévation 0°→180°), carré droit, carré plongeant, carré gradué, couches uniformes, couches longues, franges, pixie, dégradé homme (fade), taper, coupe homme aux ciseaux, middle part, short fringe, long fringe, cheveux bouclés à sec, effilage et texturisation. Chaque module contient une fiche technique, les étapes, les points clés, les erreurs fréquentes et un quiz. Les termes techniques (guide fixe, élévation, sur-direction, sabot…) ont un petit « i » qui ouvre leur définition. |
+| **Coupes** | 16 modules : fondamentaux (avec un simulateur d'élévation 0°→180°), carré droit, carré plongeant, carré gradué, couches uniformes, couches longues, franges, pixie, dégradé homme (fade), taper, coupe homme aux ciseaux, middle part, short fringe, long fringe, cheveux bouclés à sec, effilage et texturisation. Chaque module contient une fiche technique, les étapes, les points clés, les erreurs fréquentes et un quiz. Les termes techniques (guide fixe, élévation, sur-direction, sabot…) ont un petit « i » qui ouvre leur définition. Chaque module propose aussi deux tutos vidéo YouTube choisis pour la coupe, et un lien vers d’autres tutos. |
 | **Colorimétrie** | Les hauteurs de ton 1 à 10 avec leur fond d'éclaircissement, les reflets et un décodeur de nuance (ex. 7.43), une étoile d'Oswald interactive pour la neutralisation, les oxydants et les familles de coloration, un calculateur de démarche et un quiz. |
 | **Types de cheveux** | Les textures 1A à 4C illustrées, la structure du cheveu, le cycle pilaire, les propriétés (diamètre, densité, porosité, élasticité), l'implantation, un outil de diagnostic et un quiz. |
 | **Atelier ciseaux** | L'anatomie des ciseaux, la tenue correcte étape par étape, la tenue en paume, les erreurs, des exercices et un **analyseur caméra**. |
@@ -66,11 +66,14 @@ js/diagrams.js          Illustrations SVG générées en code
 js/icons.js             Icônes Papicons (icons.papillon.bzh, licence MIT)
 js/glossary.js          Petits « i » et bulles de définition
 js/data/glossaire.js    Lexique des coupes (40 termes)
+js/data/tutos.js        Tutos YouTube par coupe (2 par module)
 js/grip-analysis.js     Analyse de la tenue (pure, testable sous Node)
 js/analyzer.js          Caméra + MediaPipe + affichage
 sw.js                   Service worker (hors ligne)
 ```
 
-Le contenu pédagogique se modifie directement dans `js/data/`. Pour ajouter un terme au lexique, il suffit d’ajouter une entrée dans `js/data/glossaire.js` : il est repéré automatiquement dans tous les modules.
+Le contenu pédagogique se modifie directement dans `js/data/`. Les tutos se changent dans `js/data/tutos.js` (l’identifiant est la partie après `v=` dans l’adresse YouTube). Une vidéo supprimée de YouTube disparaît toute seule de la page. Elle ne se charge depuis YouTube (en mode sans cookies, `youtube-nocookie.com`) que lorsqu’on appuie sur lecture.
+
+Pour ajouter un terme au lexique, il suffit d’ajouter une entrée dans `js/data/glossaire.js` : il est repéré automatiquement dans tous les modules.
 
 Après une modification, augmentez le numéro `?v=` des fichiers dans `index.html` : les navigateurs rechargeront alors des fichiers à jour au lieu de mélanger anciennes et nouvelles versions.
